@@ -26,7 +26,9 @@ pre{white-space:pre-wrap;overflow-wrap:anywhere;font-size:14px;background:#32284
 <main>
 <header><a href="./">‹ Maruščina škola</a><b>🤖 Robotika</b></header>
 <h1>Moje první robotí auta</h1>
-<div id="cars" style="display:grid;grid-template-columns:repeat(3,1fr);gap:7px"><button>🏁<br>Průzkumník</button><button>⚽<br>Fotbalista</button><button>🐰<br>Zajíček</button></div><p id="desc"></p><aside id="commands" aria-live="polite"></aside>
+<div id="cars" style="display:grid;grid-template-columns:repeat(3,1fr);gap:7px"><button>🏁<br>Průzkumník</button><button>⚽<br>Fotbalista</button><button>🐰<br>Zajíček</button></div><p id="desc"></p>
+<div id="hex" class="check" hidden><a class="go" href="./Zajicek-P0-P1-v2.hex" download="Zajicek-P0-P1-v2.hex">↓ Stáhnout Zajíčka V2 (.hex)</a>
+<p>Hotový program pro levé kolo P0 a pravé P1. Připoj desku přes USB a ze Stahování přetáhni soubor na disk <b>MICROBIT</b>. Počkej, až kontrolka přestane blikat. Uvidíš zaječí uši. MakeCode můžeš přeskočit.</p></div><aside id="commands" aria-live="polite"></aside>
 <div class="line"><select id="jump" aria-label="Vyber krok"></select><b id="score"></b></div>
 <progress id="bar" aria-label="Hotové kroky"></progress>
 <article aria-live="polite">
@@ -83,10 +85,10 @@ input.onLogoEvent(TouchButtonEvent.Touched, function () {
     stopKola()
     basic.showIcon(IconNames.Heart)
 })</pre>
-<p>3. Klikni na Stáhnout. Vyber připojený micro:bit, nebo přetáhni stažený soubor .hex na disk MICROBIT. Až skončí nahrávání a objeví se srdíčko, odpoj USB.</p></details>
+<p>3. Klikni na Stáhnout. Vyber připojený micro:bit, nebo přetáhni stažený soubor .hex na disk MICROBIT. Až skončí nahrávání a objeví se srdíčko nebo zaječí uši, odpoj USB.</p></details>
 <nav><button id="back">‹ Zpět</button><button class="go" id="next"></button></nav>
 <details><summary>Co když to nejede?</summary>
-<p><b>Nesvítí srdce?</b> Zkus znovu nahrát program. S tátou zkontrolujte vypínač a značky + a − u baterií.</p>
+<p><b>Nevidíš úvodní obrázek?</b> Zkus znovu nahrát program. S tátou zkontrolujte vypínač a značky + a − u baterií.</p>
 <p><b>Kolo stojí nebo jen bzučí?</b> Hned vypni napájení. Zkontroluj, jestli pneumatika nedrhne o rám a kabel je správně zasunutý. Kolečko neroztáčej silou. Když se samo nerozběhne, zavolej tátu.</p>
 <p><b>Kolo jede obráceně?</b> Při jízdě vpřed se horní část pneumatiky pohybuje k displeji. V programu u příslušného kola vyměň 1 za −1 nebo naopak a nahraj program znovu. Když auto couvá, otoč obě znaménka.</p></details>
 <footer>ELECFREAKS · Ring:bit Bricks Pack 6 v 1<br>Obrázky a předloha od výrobce · <a href="https://www.elecfreaks.com/learn-en/microbitKit/ringbit_bricks_pack/ringbit_bricks_pack_case_02.html" target="_blank" rel="noreferrer">Bricks Car, model 02 ↗</a><p id="save">Postup si pamatuju v tomto prohlížeči.</p><button id="reset">Začít znovu</button></footer>
@@ -121,7 +123,7 @@ const models=[
 ["Dej gól","Na podlaze postav branku ze dvou krabiček. Zmačkej papír do kuličky velké jako vlašský ořech. Dej ji před radlici. A stáčí auto doprava, B doleva. A+B krátce popojede rovně.","Začni blízko branky. Kolik stisknutí potřebuješ na gól? Zlaté logo zastaví pohyb. Pak vypni baterie."]],
 ["Postav zajíčka s dlouhýma ušima, který se rozjede na tlesknutí.",
 ["Uši a čumáček","Nakresli na papír dvě uši dlouhé jako tvůj palec. Vybarvi středy růžově.|Vystřihni je a každé připevni malým kouskem pásky na jednu zelenou tyčku. Špičky míří vzhůru.|Na bílý proužek nakresli čumáček s fousky. Přilep ho páskou na přední bílou příčku pod displejem.","Uši drží na tyčkách. Nezakrývají přední stranu micro:bitu ani dírku mikrofonu."],
-["Tleskni a jeď","Na volné podlaze stiskni a pusť A+B. Až uvidíš kosočtverec, tleskni. Zajíček jednou popojede. Pro další pokus znovu stiskni A+B. Dotyk loga zruší čekání i jízdu.","Mikrofon měří hlasitost od 0 do 255. Jakmile překročí 150, auto vyrazí. Zabere i jiný hlasitý zvuk. Když je ticho, po pěti sekundách čekání skončí. Po hře vypni baterie."]]]
+["Tleskni a jeď","Na volné podlaze stiskni a pusť A+B. Až uvidíš kosočtverec, tleskni. Zajíček jednou popojede. Pro další pokus znovu stiskni A+B. Dotyk loga zruší čekání i jízdu.","Mikrofon měří hlasitost od 0 do 255. Jakmile překročí 130, auto vyrazí. Zabere i jiný hlasitý zvuk. Když je ticho, po pěti sekundách čekání skončí. Po hře vypni baterie."]]]
 const $=id=>document.getElementById(id), template=$('code').textContent
 const key='maja-robot-v1'
 let data={model:0,done:[],pos:[0,0,0]}
@@ -142,10 +144,10 @@ const front=[
 '<path d="M82 149h136l-13 30H95Z" fill="#2963af"/><path d="M108 165h84" stroke="white" stroke-width="5" stroke-dasharray="10 5"/>',
 '<path d="M74 198v-48h152v48l-23-12H97Z" fill="#ffba38" stroke="#9e501d" stroke-width="3"/><path d="M97 151v34M203 151v34" stroke="#974019" stroke-width="3" stroke-dasharray="5 3"/><text x="150" y="176" text-anchor="middle" fill="#84370f" font-weight="900" font-size="24">7</text><circle cx="150" cy="200" r="18" stroke="#352b4e" stroke-width="2" fill="white"/><path d="M150 190l10 8-4 11h-12l-4-11Z" fill="#352b4e"/>',
 mirror('<ellipse cx="126" cy="163" rx="27" ry="17" fill="#fff"/><path d="M108 162l-31-9m32 14-30 6" stroke="#a65380" stroke-width="3"/>')+'<path d="M137 153q13-9 26 0l-13 13Z" fill="#f56396"/>'][v]
-return '<svg viewBox="0 0 300 224" role="img" aria-label="'+names[v]+' – '+models[v][1][0]+'"><rect width="300" height="224" rx="22" fill="'+colors[v]+'"/><ellipse cx="150" cy="197" rx="122" ry="10" fill="#372259" opacity=".1"/>'+antenna+details+mirror(wheel)+'<rect x="71" y="121" width="158" height="54" rx="8" fill="#b5d633"/><rect x="72" y="145" width="156" height="19" rx="5" fill="#fff"/><rect x="87" y="81" width="126" height="68" rx="9" fill="#302c44"/>'+mirror('<circle cx="105" cy="115" r="9" fill="#dad8e3"/><circle cx="105" cy="115" r="5" fill="#151425"/>')+'<text x="150" y="129" text-anchor="middle" font-size="39" fill="#ff5674">♥</text>'+front+'</svg>'
+return '<svg viewBox="0 0 300 224" role="img" aria-label="'+names[v]+' – '+models[v][1][0]+'"><rect width="300" height="224" rx="22" fill="'+colors[v]+'"/><ellipse cx="150" cy="197" rx="122" ry="10" fill="#372259" opacity=".1"/>'+antenna+details+mirror(wheel)+'<rect x="71" y="121" width="158" height="54" rx="8" fill="#b5d633"/><rect x="72" y="145" width="156" height="19" rx="5" fill="#fff"/><rect x="87" y="81" width="126" height="68" rx="9" fill="#302c44"/>'+mirror('<circle cx="105" cy="115" r="9" fill="#dad8e3"/><circle cx="105" cy="115" r="5" fill="#151425"/>')+'<text x="150" y="129" text-anchor="middle" font-size="39" fill="#ff5674">' + (v===2?'🐰':'♥') + '</text>'+front+'</svg>'
 }
 const names=['Průzkumník','Fotbalista','Zajíček']
-const duration=[650,400,650]
+const duration=[650,400,900]
 Array.from($('cars').children).forEach((b,j)=>b.innerHTML=drawing(j)+names[j])
 function controls(v){
  const bunny=v===2
@@ -156,9 +158,11 @@ function controls(v){
 }
 function render(){
 const v=data.model,m=models[v],i=data.pos[v],n=steps.length
-const [num,part,title,task,check]=i===0?[15,'Moje auto',names[v],'Připrav si bílý rám, tyčky, spojky, dva motorky, dvě kola, tři baterie AAA a micro:bit na desce Ring:bit. Na vlastní úpravu vezmi papír, pastelky, pásku a nůžky. LED pásek odlož.',steps[0][4]]:i===14?[15,'Papír • páska • pastelky • nůžky',...m[1]]:i===17?[15,'Jízda na podlaze',...m[2]]:i>=15?[15,...steps[i].slice(1)]:steps[i]
+const [num,part,title,task,check]=i===0?[15,'Moje auto',names[v],'Připrav si bílý rám, tyčky, spojky, dva motorky, dvě kola, tři baterie AAA a micro:bit na desce Ring:bit. Na vlastní úpravu vezmi papír, pastelky, pásku a nůžky. LED pásek odlož.',steps[0][4]]:i===15&&v===2?[15,'Zajíček V2','Nahraj program','Použij tlačítko Stáhnout Zajíčka V2 nahoře. Pokud chceš program upravit, zvol v MakeCode Importovat a vyber stažený soubor.','Po nahrání se ukážou zaječí uši. Odpoj USB, zvedni kola do vzduchu a zapni napájení.']:i===14?[15,'Papír • páska • pastelky • nůžky',...m[1]]:i===17?[15,'Jízda na podlaze',...m[2]]:i>=15?[15,...steps[i].slice(1)]:steps[i]
 const count=steps.filter((_,k)=>done(k)).length
 controls(v)
+$('hex').hidden=v!==2
+
 $('desc').textContent=m[0]+' '+(i<14?'Kroky 1–14 jsou společné pro všechna auta.':'')
 Array.from($('cars').children).forEach((b,j)=>b.setAttribute('aria-pressed',j===v))
 $('jump').replaceChildren(...steps.map((s,k)=>new Option((done(k)?'✓ ':'')+(k+1)+'. '+(k===0?names[v]:k===14?m[1][0]:k===17?m[2][0]:s[2]),k)))
@@ -181,21 +185,9 @@ img.onerror=loadImage;loadImage()
 }else img.onerror=null
 $('back').disabled=i===0
 $('next').textContent=i===n-1?(count===n?'🏆 Hotovo!':'Dokončit ✓'):done(i)?'Další ›':'Mám to ✓'
-$('program').open=i===15;$('msg').textContent=''
+$('program').open=i===15&&v!==2;$('msg').textContent=''
 let code=template.replace('650',String(duration[v]))
-if(v===2)code=code.replace('    jizda(leve, prave)','    if (!jede && !cekam) {\n        basic.showIcon(IconNames.Diamond)\n        cekam = true\n        konec = input.runningTime() + 5000\n    }').replace('let cekam = false','let cekam = false\nlet konec = 0')+`
-basic.forever(function () {
-    if (cekam) {
-        if (input.runningTime() >= konec) {
-            cekam = false
-            basic.showIcon(IconNames.Heart)
-        } else if (input.soundLevel() > 150) {
-            jizda(leve, prave)
-            basic.showIcon(IconNames.Heart)
-        }
-    }
-    basic.pause(20)
-})`
+if(v===2)code="// Zajicek 2 - Ring:bit, leve kolo P0, prave P1\nlet leve = 1\nlet prave = -1\nlet jede = false\nlet cekamDo = 0\npins.setAudioPinEnabled(false)\nfunction stopKola() {\n    pins.servoWritePin(AnalogPin.P0, 90)\n    pins.servoWritePin(AnalogPin.P1, 90)\n}\nfunction usi() {\n    basic.showLeds(`\n        . # . # .\n        . # . # .\n        # # # # #\n        # . # . #\n        . # # # .\n    `, 0)\n}\nfunction pohyb(l: number, p: number, sipka: ArrowNames) {\n    if (jede || input.logoIsPressed()) return\n    jede = true\n    cekamDo = 0\n    pins.servoWritePin(AnalogPin.P0, 90 + 90 * l)\n    pins.servoWritePin(AnalogPin.P1, 90 + 90 * p)\n    basic.showArrow(sipka, 0)\n    basic.pause(900)\n    stopKola()\n    usi()\n    jede = false\n}\nstopKola()\nusi()\ninput.onButtonPressed(Button.A, function () {\n    pohyb(leve, 0, ArrowNames.East)\n})\ninput.onButtonPressed(Button.B, function () {\n    pohyb(0, prave, ArrowNames.West)\n})\ninput.onButtonPressed(Button.AB, function () {\n    if (jede || input.logoIsPressed()) return\n    cekamDo = input.runningTime() + 5000\n    basic.showIcon(IconNames.Diamond, 0)\n})\ninput.onLogoEvent(TouchButtonEvent.Touched, function () {\n    cekamDo = 0\n    stopKola()\n    usi()\n})\ninput.setSoundThreshold(SoundThreshold.Loud, 130)\ninput.onSound(DetectedSound.Loud, function () {\n    if (input.runningTime() < cekamDo) {\n        pohyb(leve, prave, ArrowNames.North)\n    }\n})\nbasic.forever(function () {\n    if (cekamDo > 0 && input.runningTime() >= cekamDo) {\n        cekamDo = 0\n        usi()\n    }\n    basic.pause(25)\n})"
 $('code').textContent=code
 save()
 }
@@ -214,6 +206,7 @@ $('task').textContent='Máš hotové celé auto. Vyber nahoře další variantu 
 Array.from($('cars').children).forEach((b,j)=>b.onclick=()=>{data.model=j;go(data.pos[j]===0&&steps.slice(0,14).every((_,k)=>done(k))?14:data.pos[j])})
 $('reset').onclick=()=>{if(confirm('Vymazat postup všech tří robotů?')){data.done=[];data.pos=[0,0,0];go(0)}}
 $('copy').onclick=async()=>{try{await navigator.clipboard.writeText($('code').textContent);$('msg').textContent='Zkopírováno ✓'}catch{let r=document.createRange();r.selectNodeContents($('code'));let a=getSelection();a.removeAllRanges();a.addRange(r);$('msg').textContent='Zvol Kopírovat.'}}
+if(location.hash==='#zajicek')data.model=2
 render()
 </script>
 </html>
