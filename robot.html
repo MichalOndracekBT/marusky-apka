@@ -1,0 +1,198 @@
+<!doctype html>
+<html lang="cs">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#f6efff">
+<title>Robotí auta · Maruščina škola</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f6efff;color:#392859;font:17px/1.48 system-ui,sans-serif}
+main{width:min(980px,94%);margin:0 auto;padding:16px 0 42px}header,nav,.line{display:flex;align-items:center;justify-content:space-between;gap:8px}
+a{color:#5d399e;font-weight:700;text-underline-offset:3px}button,select,.go{font:inherit;font-weight:750;border:none;border-radius:16px;background:white;color:#392859;padding:11px 15px;cursor:pointer;min-height:46px}
+header a,.go{text-decoration:none}header a{padding:10px 0}button:disabled{opacity:.42;cursor:default}
+h1{font-size:clamp(24px,4vw,36px);line-height:1.13;margin:14px 0 18px;letter-spacing:-.03em}
+h2{font-size:clamp(22px,3vw,30px);line-height:1.13;margin:6px 0 14px}p{margin:10px 0}
+progress{display:block;width:100%;height:12px;appearance:none;border:0;border-radius:8px;margin:12px 0 16px;overflow:hidden;background:#e1d5f3;accent-color:#00a880}
+progress::-webkit-progress-bar{background:#e1d5f3}progress::-webkit-progress-value{background:#00a880;border-radius:8px}
+article{display:grid;grid-template-columns:1.1fr 1fr;align-items:center;gap:20px;background:#fff;border-radius:28px;padding:24px;box-shadow:0 6px #e4d7f4}
+article>*{min-width:0}figure{margin:0;text-align:center}img,svg{display:block;width:100%;height:auto;margin:auto}figure a,footer,small{font-size:14px}
+.tag{color:#146759;font-size:14px;font-weight:800;letter-spacing:.06em;text-transform:uppercase}
+.check{background:#e0f9ee;border-radius:17px;padding:13px 15px;color:#18554a;margin-top:16px}
+nav{margin:18px 0}.go{background:#663fbb;color:white;box-shadow:0 4px #432581;display:inline-block}button:active{transform:translateY(2px)}
+select{width:64%;font-size:16px;text-overflow:ellipsis}details{background:#fff;border-radius:18px;margin:12px 0;padding:14px 17px}summary{cursor:pointer;font-weight:750}
+pre{white-space:pre-wrap;overflow-wrap:anywhere;font-size:14px;background:#32284b;color:white;padding:16px;border-radius:16px;user-select:all}
+[hidden]{display:none!important}footer{margin-top:20px;color:#66577c}#copy{background:#dff7f0}li{margin:6px 0}ol{padding-left:24px}
+@media(max-width:700px){article{display:block;padding:15px}figure{margin-bottom:12px}img,svg{max-height:30vh;object-fit:contain}h1{margin:8px 0 14px}body{font-size:16px}nav button{padding:11px}main{padding-top:6px}.go{font-size:16px}select{width:61%;padding:8px}}
+#cars button{font-size:clamp(13px,3.8vw,18px);padding:9px 2px;border:2px solid transparent}#cars button[aria-pressed=true]{border-color:#7546cd;background:#ede2ff;color:#502699}#desc{font-size:15px}#art svg{max-height:230px}footer{padding-bottom:env(safe-area-inset-bottom)}</style>
+<main>
+<header><a href="./">‹ Maruščina škola</a><b>🤖 Robotika</b></header>
+<h1>Moje první robotí auta</h1>
+<div id="cars" style="display:grid;grid-template-columns:repeat(3,1fr);gap:7px"><button>🏁<br>Průzkumník</button><button>⚽<br>Fotbalista</button><button>🐰<br>Zajíček</button></div><p id="desc"></p>
+<div class="line"><select id="jump" aria-label="Vyber krok"></select><b id="score"></b></div>
+<progress id="bar" aria-label="Hotové kroky"></progress>
+<article aria-live="polite">
+<figure><div id="art" hidden></div><a id="zoom" target="_blank" rel="noopener noreferrer"><img id="pic" referrerpolicy="no-referrer" alt=""><span id="caption">Zvětšit obrázek ↗</span></a>
+<div id="fallback" hidden>Obrázek se nenačetl. Zkus odkaz na návod dole nebo otevři stejný obrázek v návodu Bricks Car.</div>
+<svg id="ports" viewBox="0 0 330 196" role="img" aria-label="Oranžová na číslo, červená na V, hnědá na G. Levý motor na nulu a pravý na jedničku.">
+<rect x="4" y="12" width="322" height="106" rx="19" fill="#eee9fa"/>
+<g fill="#382856" text-anchor="middle" font-family="system-ui" font-weight="bold">
+<text x="165" y="38">Pohled od baterií</text>
+<text x="59" y="76">0　V　G</text><text x="165" y="76">1　V　G</text><text x="271" y="76">2　V　G</text>
+<text x="59" y="178">Levé</text><text x="165" y="178">Pravé</text><text x="271" y="178">Volné</text></g>
+<g id="cable" stroke-width="10" stroke-linecap="round"><path d="M30 98v48" stroke="#ff9e22"/><path d="M59 98v48" stroke="#e53952"/><path d="M88 98v48" stroke="#734634"/></g>
+<use href="#cable" x="106"/><path d="M242 98h58" stroke="#817496" stroke-width="9" stroke-linecap="round" stroke-dasharray="1 27"/>
+</svg></figure>
+<section><div class="tag" id="part"></div><h2 id="title"></h2><p id="task"></p><div class="check" id="check"></div></section>
+</article>
+<details id="program"><summary>💻 Program pro obě kola</summary>
+<ol><li>S tátou připoj micro:bit datovým USB kabelem k počítači. Vypínač baterií nech vypnutý.</li>
+<li>V <a href="https://makecode.microbit.org/" target="_blank" rel="noopener noreferrer">MakeCode ↗</a> vytvoř nový projekt pro vybrané auto. Přepni na JavaScript a nahraď celý obsah tímto kódem.</li></ol>
+<button id="copy">Kopírovat kód</button> <span id="msg" role="status"></span>
+<pre id="code">// Levé kolo P0, pravé P1
+let leve = 1
+let prave = -1
+let jede = false
+let cekam = false
+pins.setAudioPinEnabled(false)
+function stopKola() {
+    pins.servoWritePin(AnalogPin.P0, 90)
+    pins.servoWritePin(AnalogPin.P1, 90)
+}
+function jizda(l: number, p: number) {
+    if (jede) { return }
+    cekam = false
+    jede = true
+    pins.servoWritePin(AnalogPin.P0, 90 + l * 50)
+    pins.servoWritePin(AnalogPin.P1, 90 + p * 50)
+    basic.pause(650)
+    stopKola()
+    jede = false
+}
+stopKola()
+basic.showIcon(IconNames.Heart)
+input.onButtonPressed(Button.A, function () {
+    jizda(leve, 0)
+})
+input.onButtonPressed(Button.B, function () {
+    jizda(0, prave)
+})
+input.onButtonPressed(Button.AB, function () {
+    jizda(leve, prave)
+})
+input.onLogoEvent(TouchButtonEvent.Touched, function () {
+    cekam = false
+    stopKola()
+    basic.showIcon(IconNames.Heart)
+})</pre>
+<p>3. Klikni na Stáhnout. Vyber připojený micro:bit, nebo přetáhni stažený soubor .hex na disk MICROBIT. Až skončí nahrávání a objeví se srdíčko, odpoj USB.</p></details>
+<nav><button id="back">‹ Zpět</button><button class="go" id="next"></button></nav>
+<details><summary>Co když to nejede?</summary>
+<p><b>Nesvítí srdce?</b> Zkus znovu nahrát program. S tátou zkontrolujte vypínač a značky + a − u baterií.</p>
+<p><b>Kolo stojí nebo jen bzučí?</b> Hned vypni napájení. Zkontroluj, jestli pneumatika nedrhne o rám a kabel je správně zasunutý. Kolečko neroztáčej silou. Když se samo nerozběhne, zavolej tátu.</p>
+<p><b>Kolo jede obráceně?</b> Při jízdě vpřed se horní část pneumatiky pohybuje k displeji. V programu u příslušného kola vyměň 1 za −1 nebo naopak a nahraj program znovu. Když auto couvá, otoč obě znaménka.</p></details>
+<footer>ELECFREAKS · Ring:bit Bricks Pack 6 v 1<br>Obrázky a předloha od výrobce · <a href="https://www.elecfreaks.com/learn-en/microbitKit/ringbit_bricks_pack/ringbit_bricks_pack_case_02.html" target="_blank" rel="noreferrer">Bricks Car, model 02 ↗</a><p id="save">Postup si pamatuju v tomto prohlížeči.</p><button id="reset">Začít znovu</button></footer>
+</main>
+<script>
+const steps=[
+[14,"Příprava","Postav si robota z víka","Májo, které auto dnes postavíš? Nejdřív si připrav bílý rám, tyčky, černé spojky, dva zelené motorky, dvě kola a micro:bit na bílé destičce. LED pásek odlož.","S tátou odpoj USB a vypni baterie. Pokud už máte jiné autíčko, vyfoť si ho před rozebráním. Desky nech sešroubované."],
+[1,"1 bílý rámeček","Začni podvozkem","Polož rámeček naplocho. Jednu dlouhou stranu otoč k sobě. To bude předek auta.","Na obou kratších stranách je po pěti dírkách. Na delších jich je sedm."],
+[2,"6 černých spojek","Připrav úchyty zespodu","Zatlač spojky do čtyř rohů a do dvou dírek na zadní dlouhé straně podle šipek. Pak rámeček převrať, aby spojky mířily dolů.","Na zadní hraně jsou čtyři spojky, na přední dvě."],
+[3,"2 spojky a tyčka s 5 dírkami","Přidej přední nárazník","Do přední dlouhé hrany zasuň shora dvě spojky. Dej je do třetí a páté dírky. Nacvakni na ně zelenou tyčku přes její druhou a čtvrtou dírku.","Tyčka je uprostřed. Na každé straně zůstává kousek bílého rámu."],
+[4,"4 černé spojky","Připrav boky","Na každé kratší straně najdi tři boční dírky. Do dvou blíž k zadní hraně zasuň zvenku spojky.","Vlevo i vpravo vyčnívají dvě spojky. Dírka u nárazníku je volná."],
+[5,"2 šedé díly ve tvaru I","Postav dva sloupky","Na každý bok přitlač jeden šedý sloupek. Spodní příčku nasuň na obě spojky jako na obrázku.","Oba sloupky stojí svisle a jsou stejně vysoko."],
+[6,"2 zelená L a 4 spojky","Nasaď ouška","Do horní příčky každého sloupku dej dvě spojky. Zvenčí připevni krátká ramena zelených L. Dlouhá ramena zvedni nahoru.","Obě ouška jsou u zadní hrany a míří ke stropu."],
+[7,"2 rohové spojky a 2 kolíčky","Připrav rohy","Zevnitř každého ouška připoj černý rohový dílek podle šipek. Do jeho volného otvoru zasuň kolíček.","Oba kolíčky míří dopředu k nárazníku."],
+[8,"Dlouhá zelená tyčka a 2 spojky","Propoj ouška","Na kolíčky nasaď oba konce dlouhé tyčky. Do tyčky přidej další dvě spojky podle obrázku. Rozestup ověř podle dvou otvorů v bílé desce.","Dva černé konce vyčnívají dopředu. Sem přijde displej."],
+[9,"Šedé T, zelená tyčka a 2 spojky","Vyrob zadní opěrku","Otoč podvozek spodkem nahoru. Na dvojici uprostřed zadní hrany nasaď šedé T. Dvěma spojkami na něj upevni tyčku s pěti dírkami.","Tyčka vyčnívá dozadu jako ocásek. Pomůže udržet rovnováhu."],
+[10,"2 zelené motorky","Usaď motorky","Na zbývající rohové spojky zespodu nacvakni oba motorky. Řiď se šipkami v malém obrázku. Kabely protáhni volně dovnitř.","Osičky vyčnívají ven na opačné strany. Žádný drátek není skřípnutý."],
+[11,"2 středy a 2 pneumatiky","Přidej kola","Do každé pneumatiky zatlač šedý střed. Nasaď kola rovně na osičky a při nasazování motorek přidrž.","Mezi kolem a rámem je malá mezera. Kabely jsou mimo kola."],
+[12,"micro:bit a žlutá tyčka","Dej robotovi tvář","S tátou dejte do držáku tři baterie AAA podle značek. Vypínač nech vypnutý. Bílá ouška desky nasaď na dva černé kolíčky a zajisti je žlutou tyčkou.","Displej míří dopředu, zlaté šroubky jsou dole a deska opírá o zelenou tyčku."],
+[13,"Společný podvozek • s tátou","Zapoj obě kola","Dívej se zezadu ve směru jízdy. Při vypnutém napájení připoj levý motor do 0VG, pravý do 1VG. Oranžový drátek patří k číslici, červený k V a hnědý k G.","2VG nech volný. Pokud máš zapojeno z minula, jen zkontroluj barvy."],
+[15,"","","",""],
+[14,"MakeCode • s tátou","Nahraj program","Pod obrázkem rozbal Program pro obě kola. Každé auto má vlastní kód. Při přestavbě zkopíruj nový program.","Po nahrání odpoj USB. Drž auto za rám s koly ve vzduchu a zapni baterie. Na displeji čekej srdíčko."],
+[14,"Test ve vzduchu","Poslechne každé kolečko?","S tátou podržte auto za rám. Stiskni a pusť A. Pohne se jen levé kolo. Po zastavení zkus B pro pravé kolo. Zopakuj třikrát.","Každé kolo se samo rozjede a zastaví. Pokud potřebuje postrčit, vypni auto a otevři nápovědu dole."],
+[15,"","","",""]
+]
+const models=[
+["Postav základní auto a projeď brankou. A otočí auto doprava, B doleva. Obě tlačítka současně ho pošlou rovně.",
+["Vlajka","Na malý proužek papíru nakresli svůj znak. Přehni ho okolo horního konce jednoho zeleného ouška a slep papír k sobě páskou. Druhé ouško nech volné.","Vlajka je malá a nedotýká se kola ani tlačítek."],
+["Projeď cílem","Na podlaze udělej ze dvou knížek branku širokou jako dvě auta. Začni dlaň před ní. Pusť A a B současně pro krátkou jízdu. A zatočí doprava, B doleva.","Když projedeš bez dotyku, zkus větší vzdálenost. Dotyk zlatého loga zastaví pohyb. Po hře vypni baterie."]],
+["Přidej lehkou radlici. Krátkými pohyby doprav papírový míček do branky.",
+["Vyrob radlici","Vystřihni z pevnějšího papíru proužek široký jako bílý přední rám. Na koncích ohni asi centimetr dopředu. Střed přilep malým kouskem pásky k přední bílé příčce. Dolní okraj nech pár milimetrů nad zemí.","Oba růžky míří dopředu. Papír při jízdě neškrtá o zem ani o kola. Displej zůstává volný."],
+["Dej gól","Na podlaze postav branku ze dvou krabiček. Zmačkej papír do kuličky velké jako vlašský ořech. Dej ji před radlici. A stáčí auto doprava, B doleva. A+B krátce popojede rovně.","Začni blízko branky. Kolik stisknutí potřebuješ na gól? Zlaté logo zastaví pohyb. Pak vypni baterie."]],
+["Přidej dvě papírové uši. A+B zapne čekání na jedno tlesknutí. Červená kontrolka ukazuje, že mikrofon měří hlasitost.",
+["Zaječí uši","Nakresli na papír dvě uši dlouhé jako tvůj palec. Vystřihni je a každé připevni malým kouskem pásky na jednu zelenou tyčku. Špičky míří vzhůru.","Uši drží na tyčkách. Nezakrývají přední stranu micro:bitu ani dírku mikrofonu."],
+["Tleskni a jeď","Na volné podlaze stiskni a pusť A+B. Až uvidíš kosočtverec, tleskni. Zajíček jednou popojede. Pro další pokus znovu stiskni A+B. Dotyk loga zruší čekání i jízdu.","Mikrofon měří hlasitost od 0 do 255. Jakmile překročí 150, auto vyrazí. Zabere i jiný hlasitý zvuk. Když je ticho, po pěti sekundách čekání skončí. Po hře vypni baterie."]]]
+const $=id=>document.getElementById(id), template=$('code').textContent
+const key='maja-robot-v1'
+let data={model:0,done:[],pos:[0,0,0]}
+try{data=JSON.parse(localStorage.getItem(key))||data}catch{}
+function save(){try{localStorage.setItem(key,JSON.stringify(data))}catch{$('save').textContent='Postup se teď nedá uložit.'}}
+const keyOf=i=>i<14?'base'+i:data.model+'-'+i
+const done=i=>data.done.includes(keyOf(i))
+function drawing(v){
+return '<svg viewBox="0 0 300 210" role="img" aria-label="Pohled na hotové auto zepředu"><rect width="300" height="210" rx="20" fill="#f3f8fc"/><g stroke="#382856" stroke-width="3"><rect x="61" y="58" width="178" height="111" rx="8" fill="#badf48"/><path d="M66 74V32M234 74V32" stroke="#92c719" stroke-width="16"/><rect x="31" y="130" width="39" height="65" rx="10"/><rect x="230" y="130" width="39" height="65" rx="10"/><rect x="72" y="137" width="156" height="23" rx="5" fill="white"/><rect x="87" y="56" width="126" height="78" rx="7" fill="#372f4c"/><circle cx="105" cy="94" r="8" fill="white"/><circle cx="195" cy="94" r="8" fill="white"/></g><text x="150" y="109" fill="#ff6386" font-size="40" text-anchor="middle">♥</text>'+[
+'<path d="M66 14v39l-57-19Z" fill="#ff6289"/><path d="M47 25v16" stroke="white" stroke-width="6"/>',
+'<path d="M76 185v-43h148v43l-19-9H95Z" fill="#ffce55" stroke="#d38920" stroke-width="3"/><path d="M95 143v33M205 143v33" stroke="#99421a" stroke-dasharray="4 3"/><circle cx="150" cy="188" r="16" stroke="#392859" stroke-width="2" fill="white"/>',
+'<g fill="#ffc2da" stroke="#b2568c" stroke-width="3"><ellipse cx="66" cy="34" rx="13" ry="30"/><ellipse cx="234" cy="34" rx="13" ry="30"/></g>'][v]+'</svg>'
+}
+function render(){
+const v=data.model,m=models[v],i=data.pos[v],n=steps.length
+const [num,part,title,task,check]=i===14?[15,'Moje úprava',...m[1]]:i===17?[15,'Jízda na podlaze',...m[2]]:steps[i]
+const count=steps.filter((_,k)=>done(k)).length
+$('desc').textContent=m[0]+' Podvozek stačí postavit jednou. Od kroku 15 potřebuješ papír, pásku a nůžky.'
+Array.from($('cars').children).forEach((b,j)=>b.setAttribute('aria-pressed',j===v))
+$('jump').replaceChildren(...steps.map((s,k)=>new Option((done(k)?'✓ ':'')+(k+1)+'. '+(k===14?m[1][0]:k===17?m[2][0]:s[2]),k)))
+$('jump').value=i
+$('score').textContent=count+' / '+n+' hotovo'
+$('bar').max=n;$('bar').value=count
+$('part').textContent=part;$('title').textContent=title;$('task').textContent=task;$('check').textContent='✓ '+check
+$('ports').style.display=num===13?'block':'none';$('art').hidden=num!==15;$('art').innerHTML=drawing(v)
+$('zoom').hidden=num>=13&&num!==14;$('fallback').hidden=true
+const img=$('pic')
+if(!$('zoom').hidden){
+let file='Ringbit_Bricks_Pack_step_02_'+String(num).padStart(2,'0')+'.png'
+let sources=['https://wiki-media-ef.oss-cn-hongkong.aliyuncs.com/i18n/en/docusaurus-plugin-content-docs/current/microbit/building-blocks/ringbit-bricks-pack/images/','https://www.elecfreaks.com/learn-en/_images/','https://wiki-media-ef.oss-cn-hongkong.aliyuncs.com/docs/microbit/building-blocks/ringbit-bricks-pack/images/']
+if(num===4||num===6)sources.unshift(sources.splice(1,1)[0])
+img.alt=title+' • ELECFREAKS '+num
+function loadImage(){if(!sources.length){$('zoom').hidden=true;$('fallback').hidden=false;return}
+$('zoom').href=img.src=sources.shift()+file}
+img.onerror=loadImage;loadImage()
+}else img.onerror=null
+$('back').disabled=i===0
+$('next').textContent=i===n-1?(count===n?'🏆 Hotovo!':'Dokončit ✓'):done(i)?'Další ›':'Mám to ✓'
+$('program').open=i===15;$('msg').textContent=''
+let code=template.replace('650',v===1?'400':'650')
+if(v===2)code=code.replace('    jizda(leve, prave)','    if (!jede && !cekam) {\n        basic.showIcon(IconNames.Diamond)\n        cekam = true\n        konec = input.runningTime() + 5000\n    }').replace('let cekam = false','let cekam = false\nlet konec = 0')+`
+basic.forever(function () {
+    if (cekam) {
+        if (input.runningTime() >= konec) {
+            cekam = false
+            basic.showIcon(IconNames.Heart)
+        } else if (input.soundLevel() > 150) {
+            jizda(leve, prave)
+            basic.showIcon(IconNames.Heart)
+        }
+    }
+    basic.pause(20)
+})`
+$('code').textContent=code
+save()
+}
+function go(k){data.pos[data.model]=k;render();window.scrollTo(0,0)}
+$('jump').onchange=e=>go(+e.target.value)
+$('back').onclick=()=>go(data.pos[data.model]-1)
+$('next').onclick=()=>{
+let i=data.pos[data.model]
+if(!done(i)) data.done.push(keyOf(i))
+if(i<steps.length-1)return go(i+1)
+let missing=steps.findIndex((_,k)=>!done(k))
+if(missing>=0)return go(missing)
+go(i);$('title').textContent='🏆 Zvládla jsi to, Májo!'
+$('task').textContent='Máš hotové celé auto. Vyber nahoře další variantu a nech si stejný podvozek.'
+}
+Array.from($('cars').children).forEach((b,j)=>b.onclick=()=>{data.model=j;go(data.pos[j]===0&&steps.slice(0,14).every((_,k)=>done(k))?14:data.pos[j])})
+$('reset').onclick=()=>{if(confirm('Vymazat postup všech tří robotů?')){data.done=[];data.pos=[0,0,0];go(0)}}
+$('copy').onclick=async()=>{try{await navigator.clipboard.writeText($('code').textContent);$('msg').textContent='Zkopírováno ✓'}catch{let r=document.createRange();r.selectNodeContents($('code'));let a=getSelection();a.removeAllRanges();a.addRange(r);$('msg').textContent='Zvol Kopírovat.'}}
+render()
+</script>
+</html>
