@@ -22,11 +22,11 @@ select{width:64%;font-size:16px;text-overflow:ellipsis}details{background:#fff;b
 pre{white-space:pre-wrap;overflow-wrap:anywhere;font-size:14px;background:#32284b;color:white;padding:16px;border-radius:16px;user-select:all}
 [hidden]{display:none!important}footer{margin-top:20px;color:#66577c}#copy{background:#dff7f0}li{margin:6px 0}ol{padding-left:24px}
 @media(max-width:700px){article{display:block;padding:15px}figure{margin-bottom:12px}img,svg{max-height:30vh;object-fit:contain}h1{margin:8px 0 14px}body{font-size:16px}nav button{padding:11px}main{padding-top:6px}.go{font-size:16px}select{width:61%;padding:8px}}
-#cars button{font-size:clamp(13px,3.8vw,18px);padding:9px 2px;border:2px solid transparent}#cars button[aria-pressed=true]{border-color:#7546cd;background:#ede2ff;color:#502699}#desc{font-size:15px}#art svg{max-height:230px}footer{padding-bottom:env(safe-area-inset-bottom)}</style>
+#cars button{font-size:clamp(13px,3.8vw,18px);padding:9px 2px;border:2px solid transparent}#cars button[aria-pressed=true]{border-color:#7546cd;background:#ede2ff;color:#502699}#desc{font-size:15px}#art svg{max-height:230px}footer{padding-bottom:env(safe-area-inset-bottom)}#cars button{padding:5px 4px 8px}#cars svg{max-height:114px;margin-bottom:4px}#commands{background:#fff;border-radius:18px;padding:12px 16px;margin:12px 0;color:#3e2769}#commands div{display:flex;flex-wrap:wrap;gap:8px 14px;margin:7px 0;font-size:15px}#commands span{display:inline-flex;align-items:center;gap:5px}kbd{font:700 14px system-ui;color:white;background:#6142a5;padding:3px 8px;border-radius:7px}#commands span:last-child kbd{background:#ffdf82;color:#513714}#commands small{display:block;color:#605374}#desc{margin:8px 0}#build>li{padding-bottom:4px}#build{margin:0}#build li::marker{font-weight:bold;color:#6332b2}</style>
 <main>
 <header><a href="./">‹ Maruščina škola</a><b>🤖 Robotika</b></header>
 <h1>Moje první robotí auta</h1>
-<div id="cars" style="display:grid;grid-template-columns:repeat(3,1fr);gap:7px"><button>🏁<br>Průzkumník</button><button>⚽<br>Fotbalista</button><button>🐰<br>Zajíček</button></div><p id="desc"></p>
+<div id="cars" style="display:grid;grid-template-columns:repeat(3,1fr);gap:7px"><button>🏁<br>Průzkumník</button><button>⚽<br>Fotbalista</button><button>🐰<br>Zajíček</button></div><p id="desc"></p><aside id="commands" aria-live="polite"></aside>
 <div class="line"><select id="jump" aria-label="Vyber krok"></select><b id="score"></b></div>
 <progress id="bar" aria-label="Hotové kroky"></progress>
 <article aria-live="polite">
@@ -41,7 +41,7 @@ pre{white-space:pre-wrap;overflow-wrap:anywhere;font-size:14px;background:#32284
 <g id="cable" stroke-width="10" stroke-linecap="round"><path d="M30 98v48" stroke="#ff9e22"/><path d="M59 98v48" stroke="#e53952"/><path d="M88 98v48" stroke="#734634"/></g>
 <use href="#cable" x="106"/><path d="M242 98h58" stroke="#817496" stroke-width="9" stroke-linecap="round" stroke-dasharray="1 27"/>
 </svg></figure>
-<section><div class="tag" id="part"></div><h2 id="title"></h2><p id="task"></p><div class="check" id="check"></div></section>
+<section><div class="tag" id="part"></div><h2 id="title"></h2><div id="task"></div><div class="check" id="check"></div></section>
 </article>
 <details id="program"><summary>💻 Program pro obě kola</summary>
 <ol><li>S tátou připoj micro:bit datovým USB kabelem k počítači. Vypínač baterií nech vypnutý.</li>
@@ -93,7 +93,7 @@ input.onLogoEvent(TouchButtonEvent.Touched, function () {
 </main>
 <script>
 const steps=[
-[14,"Příprava","Postav si robota z víka","Májo, které auto dnes postavíš? Nejdřív si připrav bílý rám, tyčky, černé spojky, dva zelené motorky, dvě kola a micro:bit na bílé destičce. LED pásek odlož.","S tátou odpoj USB a vypni baterie. Pokud už máte jiné autíčko, vyfoť si ho před rozebráním. Desky nech sešroubované."],
+[14,"Příprava","Postav si robota z víka","Májo, které auto dnes postavíš? Nejdřív si připrav bílý rám, tyčky, černé spojky, dva zelené motorky, dvě kola a micro:bit na bílé destičce. LED pásek odlož. Na ozdoby si připrav papír, pastelky, nůžky a lepicí pásku.","S tátou odpoj USB a vypni baterie. Pokud už máte jiné autíčko, vyfoť si ho před rozebráním. Desky nech sešroubované."],
 [1,"1 bílý rámeček","Začni podvozkem","Polož rámeček naplocho. Jednu dlouhou stranu otoč k sobě. To bude předek auta.","Na obou kratších stranách je po pěti dírkách. Na delších jich je sedm."],
 [2,"6 černých spojek","Připrav úchyty zespodu","Zatlač spojky do čtyř rohů a do dvou dírek na zadní dlouhé straně podle šipek. Pak rámeček převrať, aby spojky mířily dolů.","Na zadní hraně jsou čtyři spojky, na přední dvě."],
 [3,"2 spojky a tyčka s 5 dírkami","Přidej přední nárazník","Do přední dlouhé hrany zasuň shora dvě spojky. Dej je do třetí a páté dírky. Nacvakni na ně zelenou tyčku přes její druhou a čtvrtou dírku.","Tyčka je uprostřed. Na každé straně zůstává kousek bílého rámu."],
@@ -113,14 +113,14 @@ const steps=[
 [15,"","","",""]
 ]
 const models=[
-["Postav základní auto a projeď brankou. A otočí auto doprava, B doleva. Obě tlačítka současně ho pošlou rovně.",
-["Vlajka","Na malý proužek papíru nakresli svůj znak. Přehni ho okolo horního konce jednoho zeleného ouška a slep papír k sobě páskou. Druhé ouško nech volné.","Vlajka je malá a nedotýká se kola ani tlačítek."],
+["Vyrob vesmírné vozítko s modrými panely a radarem.",
+["Křídla a radar","Nakresli na papír dvě modré mřížky o velikosti dvou poštovních známek a kulatý radar velký jako mince. Vystřihni je.|Páskou připevni mřížky na zelené tyčky nahoře. Natoč je do stran. Radar přilep doprostřed horní příčky nad displej.|Z modrého papíru vystřihni malý nárazník a přilep ho na přední bílou příčku.","Křídla jsou výš než kola. Radar nechává volný přístup k desce. Jsou to papírové ozdoby."],
 ["Projeď cílem","Na podlaze udělej ze dvou knížek branku širokou jako dvě auta. Začni dlaň před ní. Pusť A a B současně pro krátkou jízdu. A zatočí doprava, B doleva.","Když projedeš bez dotyku, zkus větší vzdálenost. Dotyk zlatého loga zastaví pohyb. Po hře vypni baterie."]],
 ["Přidej lehkou radlici. Krátkými pohyby doprav papírový míček do branky.",
-["Vyrob radlici","Vystřihni z pevnějšího papíru proužek široký jako bílý přední rám. Na koncích ohni asi centimetr dopředu. Střed přilep malým kouskem pásky k přední bílé příčce. Dolní okraj nech pár milimetrů nad zemí.","Oba růžky míří dopředu. Papír při jízdě neškrtá o zem ani o kola. Displej zůstává volný."],
+["Vlaječky a radlice","Vystřihni dvě malé červené vlaječky se sedmičkou a přilep je páskou na vršky zelených tyček.|Vystřihni z pevnějšího papíru proužek široký jako bílý přední rám. Na koncích ohni asi centimetr dopředu. Na střed napiš číslo 7.|Střed přilep malým kouskem pásky k přední bílé příčce. Dolní okraj nech pár milimetrů nad zemí.","Oba růžky míří dopředu. Papír při jízdě neškrtá o zem ani o kola. Displej zůstává volný."],
 ["Dej gól","Na podlaze postav branku ze dvou krabiček. Zmačkej papír do kuličky velké jako vlašský ořech. Dej ji před radlici. A stáčí auto doprava, B doleva. A+B krátce popojede rovně.","Začni blízko branky. Kolik stisknutí potřebuješ na gól? Zlaté logo zastaví pohyb. Pak vypni baterie."]],
-["Přidej dvě papírové uši. A+B zapne čekání na jedno tlesknutí. Červená kontrolka ukazuje, že mikrofon měří hlasitost.",
-["Zaječí uši","Nakresli na papír dvě uši dlouhé jako tvůj palec. Vystřihni je a každé připevni malým kouskem pásky na jednu zelenou tyčku. Špičky míří vzhůru.","Uši drží na tyčkách. Nezakrývají přední stranu micro:bitu ani dírku mikrofonu."],
+["Postav zajíčka s dlouhýma ušima, který se rozjede na tlesknutí.",
+["Uši a čumáček","Nakresli na papír dvě uši dlouhé jako tvůj palec. Vybarvi středy růžově.|Vystřihni je a každé připevni malým kouskem pásky na jednu zelenou tyčku. Špičky míří vzhůru.|Na bílý proužek nakresli čumáček s fousky. Přilep ho páskou na přední bílou příčku pod displejem.","Uši drží na tyčkách. Nezakrývají přední stranu micro:bitu ani dírku mikrofonu."],
 ["Tleskni a jeď","Na volné podlaze stiskni a pusť A+B. Až uvidíš kosočtverec, tleskni. Zajíček jednou popojede. Pro další pokus znovu stiskni A+B. Dotyk loga zruší čekání i jízdu.","Mikrofon měří hlasitost od 0 do 255. Jakmile překročí 150, auto vyrazí. Zabere i jiný hlasitý zvuk. Když je ticho, po pěti sekundách čekání skončí. Po hře vypni baterie."]]]
 const $=id=>document.getElementById(id), template=$('code').textContent
 const key='maja-robot-v1'
@@ -130,22 +130,43 @@ function save(){try{localStorage.setItem(key,JSON.stringify(data))}catch{$('save
 const keyOf=i=>i<14?'base'+i:data.model+'-'+i
 const done=i=>data.done.includes(keyOf(i))
 function drawing(v){
-return '<svg viewBox="0 0 300 210" role="img" aria-label="Pohled na hotové auto zepředu"><rect width="300" height="210" rx="20" fill="#f3f8fc"/><g stroke="#382856" stroke-width="3"><rect x="61" y="58" width="178" height="111" rx="8" fill="#badf48"/><path d="M66 74V32M234 74V32" stroke="#92c719" stroke-width="16"/><rect x="31" y="130" width="39" height="65" rx="10"/><rect x="230" y="130" width="39" height="65" rx="10"/><rect x="72" y="137" width="156" height="23" rx="5" fill="white"/><rect x="87" y="56" width="126" height="78" rx="7" fill="#372f4c"/><circle cx="105" cy="94" r="8" fill="white"/><circle cx="195" cy="94" r="8" fill="white"/></g><text x="150" y="109" fill="#ff6386" font-size="40" text-anchor="middle">♥</text>'+[
-'<path d="M66 14v39l-57-19Z" fill="#ff6289"/><path d="M47 25v16" stroke="white" stroke-width="6"/>',
-'<path d="M76 185v-43h148v43l-19-9H95Z" fill="#ffce55" stroke="#d38920" stroke-width="3"/><path d="M95 143v33M205 143v33" stroke="#99421a" stroke-dasharray="4 3"/><circle cx="150" cy="188" r="16" stroke="#392859" stroke-width="2" fill="white"/>',
-'<g fill="#ffc2da" stroke="#b2568c" stroke-width="3"><ellipse cx="66" cy="34" rx="13" ry="30"/><ellipse cx="234" cy="34" rx="13" ry="30"/></g>'][v]+'</svg>'
+const colors=['#d9edff','#dcf6dd','#ffe3f2']
+const mirror=shape=>shape+'<g transform="translate(300 0) scale(-1 1)">'+shape+'</g>'
+const wheel='<rect x="34" y="130" width="38" height="66" rx="11" fill="#292638"/><path d="M40 143h26m-26 13h26m-26 13h26m-26 13h26" stroke="#52526a" stroke-width="5"/>'
+const antenna=mirror('<rect x="64" y="66" width="15" height="85" rx="7" fill="#adce33" stroke="#607324" stroke-width="3"/><circle cx="71" cy="111" r="4" fill="#68812c"/>')
+const details=[
+mirror('<g transform="rotate(-10 52 72)"><rect x="5" y="44" width="92" height="54" rx="4" fill="#2664c4" stroke="white" stroke-width="5"/><path d="M28 45v52M51 45v52M74 45v52M6 62h90M6 80h90" stroke="#a9e3ff" stroke-width="2"/></g>')+'<circle cx="150" cy="55" r="32" fill="#fdfcff" stroke="#2b63ae" stroke-width="4"/><circle cx="150" cy="55" r="20" fill="#79dafa"/><path d="M150 55l18-18" stroke="#352e51" stroke-width="5"/><circle cx="150" cy="55" r="6" fill="#362f58"/>',
+mirror('<path d="M68 102V35" stroke="#f8fcff" stroke-width="8"/><path d="M72 31H18l15 18-15 17h54Z" fill="#ed542e"/><path d="M42 43h17L48 60" fill="none" stroke="white" stroke-width="5"/>'),
+mirror('<g transform="rotate(-16 77 94)"><rect x="53" y="3" width="46" height="105" rx="23" fill="white" stroke="#b65c91" stroke-width="4"/><rect x="64" y="16" width="24" height="77" rx="12" fill="#ff91bb"/></g>')][v]
+const front=[
+'<path d="M82 149h136l-13 30H95Z" fill="#2963af"/><path d="M108 165h84" stroke="white" stroke-width="5" stroke-dasharray="10 5"/>',
+'<path d="M74 198v-48h152v48l-23-12H97Z" fill="#ffba38" stroke="#9e501d" stroke-width="3"/><path d="M97 151v34M203 151v34" stroke="#974019" stroke-width="3" stroke-dasharray="5 3"/><text x="150" y="176" text-anchor="middle" fill="#84370f" font-weight="900" font-size="24">7</text><circle cx="150" cy="200" r="18" stroke="#352b4e" stroke-width="2" fill="white"/><path d="M150 190l10 8-4 11h-12l-4-11Z" fill="#352b4e"/>',
+mirror('<ellipse cx="126" cy="163" rx="27" ry="17" fill="#fff"/><path d="M108 162l-31-9m32 14-30 6" stroke="#a65380" stroke-width="3"/>')+'<path d="M137 153q13-9 26 0l-13 13Z" fill="#f56396"/>'][v]
+return '<svg viewBox="0 0 300 224" role="img" aria-label="'+names[v]+' – '+models[v][1][0]+'"><rect width="300" height="224" rx="22" fill="'+colors[v]+'"/><ellipse cx="150" cy="197" rx="122" ry="10" fill="#372259" opacity=".1"/>'+antenna+details+mirror(wheel)+'<rect x="71" y="121" width="158" height="54" rx="8" fill="#b5d633"/><rect x="72" y="145" width="156" height="19" rx="5" fill="#fff"/><rect x="87" y="81" width="126" height="68" rx="9" fill="#302c44"/>'+mirror('<circle cx="105" cy="115" r="9" fill="#dad8e3"/><circle cx="105" cy="115" r="5" fill="#151425"/>')+'<text x="150" y="129" text-anchor="middle" font-size="39" fill="#ff5674">♥</text>'+front+'</svg>'
+}
+const names=['Průzkumník','Fotbalista','Zajíček']
+const duration=[650,400,650]
+Array.from($('cars').children).forEach((b,j)=>b.innerHTML=drawing(j)+names[j])
+function controls(v){
+ const bunny=v===2
+ const rows=[['A','Doprava ↱'],['B','Doleva ↰'],['A + B',bunny?'Poslouchej až 5 s':'Rovně ↑']]
+ if(bunny)rows.push(['Tleskni','Při ◇ pojede rovně'])
+ rows.push(['Zlaté logo',bunny?'Stop i zrušení čekání':'Stop'])
+ $('commands').innerHTML='<b>Povely • '+names[v]+'</b><div>'+rows.map(([key,label])=>'<span><kbd>'+key+'</kbd> '+label+'</span>').join('')+'</div><small>Stiskni a pusť tlačítka na robotovi. Jeden pohyb trvá '+(duration[v]/1000).toLocaleString('cs-CZ')+' s. '+(bunny?'Po jízdě znovu stiskni A + B. ':'')+'Po změně auta nahraj program z kroku 16.</small>'
 }
 function render(){
 const v=data.model,m=models[v],i=data.pos[v],n=steps.length
-const [num,part,title,task,check]=i===14?[15,'Moje úprava',...m[1]]:i===17?[15,'Jízda na podlaze',...m[2]]:steps[i]
+const [num,part,title,task,check]=i===0?[15,'Moje auto',names[v],'Připrav si bílý rám, tyčky, spojky, dva motorky, dvě kola, tři baterie AAA a micro:bit na desce Ring:bit. Na vlastní úpravu vezmi papír, pastelky, pásku a nůžky. LED pásek odlož.',steps[0][4]]:i===14?[15,'Papír • páska • pastelky • nůžky',...m[1]]:i===17?[15,'Jízda na podlaze',...m[2]]:i>=15?[15,...steps[i].slice(1)]:steps[i]
 const count=steps.filter((_,k)=>done(k)).length
-$('desc').textContent=m[0]+' Podvozek stačí postavit jednou. Od kroku 15 potřebuješ papír, pásku a nůžky.'
+controls(v)
+$('desc').textContent=m[0]+' '+(i<14?'Kroky 1–14 jsou společné pro všechna auta.':'')
 Array.from($('cars').children).forEach((b,j)=>b.setAttribute('aria-pressed',j===v))
-$('jump').replaceChildren(...steps.map((s,k)=>new Option((done(k)?'✓ ':'')+(k+1)+'. '+(k===14?m[1][0]:k===17?m[2][0]:s[2]),k)))
+$('jump').replaceChildren(...steps.map((s,k)=>new Option((done(k)?'✓ ':'')+(k+1)+'. '+(k===0?names[v]:k===14?m[1][0]:k===17?m[2][0]:s[2]),k)))
 $('jump').value=i
 $('score').textContent=count+' / '+n+' hotovo'
 $('bar').max=n;$('bar').value=count
-$('part').textContent=part;$('title').textContent=title;$('task').textContent=task;$('check').textContent='✓ '+check
+$('part').textContent=part;$('title').textContent=title;if(i===14)$('task').innerHTML='<ol id="build">'+task.split('|').map(t=>'<li>'+t+'</li>').join('')+'</ol>'
+else $('task').textContent=task;$('check').textContent='✓ '+check
 $('ports').style.display=num===13?'block':'none';$('art').hidden=num!==15;$('art').innerHTML=drawing(v)
 $('zoom').hidden=num>=13&&num!==14;$('fallback').hidden=true
 const img=$('pic')
@@ -161,7 +182,7 @@ img.onerror=loadImage;loadImage()
 $('back').disabled=i===0
 $('next').textContent=i===n-1?(count===n?'🏆 Hotovo!':'Dokončit ✓'):done(i)?'Další ›':'Mám to ✓'
 $('program').open=i===15;$('msg').textContent=''
-let code=template.replace('650',v===1?'400':'650')
+let code=template.replace('650',String(duration[v]))
 if(v===2)code=code.replace('    jizda(leve, prave)','    if (!jede && !cekam) {\n        basic.showIcon(IconNames.Diamond)\n        cekam = true\n        konec = input.runningTime() + 5000\n    }').replace('let cekam = false','let cekam = false\nlet konec = 0')+`
 basic.forever(function () {
     if (cekam) {
